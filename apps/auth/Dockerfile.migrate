@@ -1,24 +1,23 @@
-FROM oven/bun:alpine AS base
+# syntax=docker/dockerfile:1
+FROM oven/bun:1.4.5-alpine AS base
 WORKDIR /app
 
 FROM base AS prepare
-RUN bun add -g turbo
+RUN bun add -g turbo@2.11.14
 COPY . .
 RUN turbo prune auth --docker
 
 FROM base AS builder
 COPY --from=prepare /app/out/json/ .
-RUN bun install
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+    bun install --frozen-lockfile
 COPY --from=prepare /app/out/full/ .
 
 FROM base AS runner
 RUN addgroup -g 1001 -S elysiajs \
  && adduser -S -u 1001 -G elysiajs elysiajs
-COPY --from=builder /app .
-
-WORKDIR /app/apps/auth
-RUN bun install
-RUN chown -R 1001:1001 /app
+COPY --from=builder --chown=1001:1001 /app .
 USER elysiajs
+WORKDIR /app/apps/auth
 
 CMD ["bun", "run", "migrate"]

@@ -1,4 +1,6 @@
-FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim AS builder
+# syntax=docker/dockerfile:1
+FROM python:3.13.18-slim-bookworm AS builder
+COPY --from=ghcr.io/astral-sh/uv:0.13.13 /uv /bin/
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
 
 # Omit development dependencies
@@ -19,7 +21,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-install-project
 
 # Then, use a final image without uv
-FROM python:3.13-slim-bookworm
+FROM python:3.13.18-slim-bookworm
 
 ARG APP_VERSION=unknown
 ENV APP_VERSION=${APP_VERSION}
