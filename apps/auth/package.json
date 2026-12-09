@@ -12,20 +12,20 @@
     "@elysiajs/cors": "^1.4.3",
     "@elysiajs/openapi": "^1.4.17",
     "@opentelemetry/api": "^1.10.0",
-    "@opentelemetry/auto-instrumentations-node": "^0.83.1",
-    "@opentelemetry/exporter-metrics-otlp-proto": "^0.301.2",
-    "@opentelemetry/exporter-trace-otlp-proto": "^0.301.2",
-    "@opentelemetry/sdk-metrics": "^3.1.1",
-    "@opentelemetry/sdk-node": "^0.301.2",
+    "@opentelemetry/auto-instrumentations-node": "^0.84.1",
+    "@opentelemetry/exporter-metrics-otlp-proto": "^0.302.0",
+    "@opentelemetry/exporter-trace-otlp-proto": "^0.302.0",
+    "@opentelemetry/sdk-metrics": "^3.1.2",
+    "@opentelemetry/sdk-node": "^0.302.0",
     "@opentelemetry/sdk-trace-node": "^2.12.1",
     "elysia": "1.4.32",
-    "mysql2": "^3.24.6",
-    "node-gyp": "^13.1.0",
-    "nodemailer": "^10.5.0"
+    "mysql2": "^3.26.4",
+    "node-gyp": "^13.2.0",
+    "nodemailer": "^10.6.5"
   },
   "devDependencies": {
     "@types/nodemailer": "^8.0.2",
-    "auth": "^1.7.24",
+    "auth": "^1.7.30",
     "tsx": "^4.23.15"
   },
   "peerDependencies": {
