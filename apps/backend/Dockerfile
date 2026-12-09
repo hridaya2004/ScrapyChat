@@ -13,8 +13,6 @@ ENV UV_NO_DEV=1
 ENV UV_PYTHON_DOWNLOADS=0
 
 WORKDIR /app
-# Only third-party deps: the app runs from /app/src and reads its version from APP_VERSION,
-# so the project itself (and git for uv-dynamic-versioning) is never needed.
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=apps/backend/uv.lock,target=uv.lock \
     --mount=type=bind,source=apps/backend/pyproject.toml,target=pyproject.toml \

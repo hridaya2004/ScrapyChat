@@ -31,7 +31,7 @@ jobs:
         id: version
         run: |
           version="${GITHUB_REF_NAME#v}"
-          version="${version//\//-}" # PR refs look like 7/merge
+          version="${version//\//-}"
           echo "version=${version}" >> "$GITHUB_OUTPUT"
           echo "tag=${version}-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 
@@ -49,7 +49,7 @@ jobs:
             dockerfile: apps/auth/Dockerfile.migrate
           - name: backend
             dockerfile: apps/backend/Dockerfile
-    uses: docker/github-builder/.github/workflows/build.yml@484676bccc2a2e573625b1b506d935e1224ee334 # v1.21.0
+    uses: docker/github-builder/.github/workflows/build.yml@v1.21.0
     permissions:
       contents: read
       id-token: write
@@ -93,7 +93,7 @@ jobs:
       TAG: ${{ needs.prepare.outputs.tag }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           ref: main
 
@@ -105,7 +105,7 @@ jobs:
           yq -i ".spec.template.spec.containers[0].image = \"ghcr.io/hridaya2004/scrapychat/scrapychat-backend:${TAG}\"" k8s/backend/deployment.yaml
 
       - name: Commit to repo
-        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
+        uses: stefanzweifel/git-auto-commit-action@v7.3.1
         with:
           commit_author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
           commit_message: 'k8s: Bump images to ${{ needs.prepare.outputs.tag }} [no ci]'
