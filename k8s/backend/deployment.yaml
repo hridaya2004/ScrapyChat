@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: scrapychat-backend
-          image: ghcr.io/hridaya2004/scrapychat/scrapychat-backend:1.27-03a5d7a
+          image: ghcr.io/hridaya2004/scrapychat/scrapychat-backend:1.28-734ceef
           ports:
             - containerPort: 8080
           env:

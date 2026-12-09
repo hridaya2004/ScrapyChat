@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: scrapychat-web
-          image: ghcr.io/hridaya2004/scrapychat/scrapychat-web:1.27-03a5d7a
+          image: ghcr.io/hridaya2004/scrapychat/scrapychat-web:1.28-734ceef
           ports:
             - containerPort: 3000
           env:
