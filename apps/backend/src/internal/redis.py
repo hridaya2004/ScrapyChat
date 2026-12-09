@@ -30,7 +30,7 @@ class RedisProvider(BaseProvider):
             await pubsub.subscribe(f"user:{user_id}")
 
             # Get initial state
-            first_message = await self._client.hgetall(f"user:{user_id}")  # type: ignore
+            first_message = await self._client.hgetall(f"user:{user_id}")
             yield f"data: {json.dumps(first_message)}\n\n"
 
             try:
@@ -43,7 +43,7 @@ class RedisProvider(BaseProvider):
 
     async def set_progress(self, user_id: str, url: str, value: str) -> None:
         # Set progress in hashset
-        await self._client.hset(f"user:{user_id}", mapping={url: value})  # type: ignore
+        await self._client.hset(f"user:{user_id}", mapping={url: value})
 
         # Publish progress updates to consumer
         await self._client.publish(f"user:{user_id}", json.dumps({url: value}))

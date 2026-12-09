@@ -42,7 +42,7 @@ class LLMConfig(BaseModel):
         # Retrieve decrypted key from cache
         cached_key = await redis.client.get(f"key:{self.api_key}")
         if cached_key is not None:
-            return cached_key
+            return cached_key  # ty: ignore[invalid-explicit-return]  # decode_responses=True
 
         # Get the decrypted key from express auth server
         async with AsyncClient() as client:

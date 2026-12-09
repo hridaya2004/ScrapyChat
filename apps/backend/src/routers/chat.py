@@ -42,6 +42,6 @@ async def new_chat(
         raise HTTPException(status_code=429, detail=str(e))
 
     return {
-        "response": retrieved_text.response,  # type: ignore
+        "response": retrieved_text.response,
         "references": [node.text for node in retrieved_text.source_nodes],
     }

@@ -11,6 +11,6 @@ def lint(session):
         "--inexact",
     )
 
-    session.run("pyrefly", "check", "src/")
+    session.run("ty", "check", "src/")
     session.run("ruff", "format", "src/")
     session.run("ruff", "check", "src/")
