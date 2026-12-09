@@ -10,19 +10,13 @@ ENV UV_NO_DEV=1
 # for an example.
 ENV UV_PYTHON_DOWNLOADS=0
 
-RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
-
 WORKDIR /app
+# Only third-party deps: the app runs from /app/src and reads its version from APP_VERSION,
+# so the project itself (and git for uv-dynamic-versioning) is never needed.
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=apps/backend/uv.lock,target=uv.lock \
     --mount=type=bind,source=apps/backend/pyproject.toml,target=pyproject.toml \
-    --mount=type=bind,source=apps/backend/README.md,target=README.md \
-    --mount=type=bind,source=.git,target=/app/.git \
     uv sync --locked --no-install-project
-COPY apps/backend /app
-RUN --mount=type=cache,target=/root/.cache/uv \
-    --mount=type=bind,source=.git,target=/app/.git \
-    uv sync --locked
 
 # Then, use a final image without uv
 FROM python:3.13-slim-bookworm
@@ -42,8 +36,8 @@ COPY --from=builder --chown=nonroot:nonroot /app/.venv /app/.venv
 # Place executables in the environment at the front of the path
 ENV PATH="/app/.venv/bin:$PATH"
 
-# Copy only the application source from the builder
-COPY --from=builder --chown=nonroot:nonroot /app/src /app/src
+# Copy only the application source
+COPY --chown=nonroot:nonroot apps/backend/src /app/src
 
 # Keeps Python from buffering stdout and stderr to avoid situations where
 # the application crashes without emitting any logs due to buffering.
